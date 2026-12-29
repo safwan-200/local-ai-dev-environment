@@ -8,4 +8,3 @@ api-1  | INFO:     Application shutdown complete.
 api-1  | INFO:     Finished server process [9]
 api-1  | INFO:     Started server process [10254]
 api-1  | INFO:     Application startup complete.
-
