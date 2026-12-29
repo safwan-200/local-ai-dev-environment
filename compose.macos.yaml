@@ -1,0 +1,18 @@
+# Native Ollama integration for macOS.
+# Start Ollama on the macOS host before launching this stack.
+
+services:
+  api:
+    environment:
+      OLLAMA_URL: "http://host.docker.internal:11434"
+    depends_on: !override
+      qdrant:
+        condition: service_healthy
+
+  ollama:
+    profiles:
+      - container-ollama
+
+  ollama-init:
+    profiles:
+      - container-ollama

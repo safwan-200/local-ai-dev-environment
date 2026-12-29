@@ -1,0 +1,21 @@
+{
+  "ollama_url": "http://host.docker.internal:11434",
+  "target_platform": "macOS",
+  "macos_runtime_test": "not performed",
+  "api_dependencies": {
+    "qdrant": {
+      "condition": "service_healthy",
+      "required": true
+    }
+  },
+  "enabled_services": [
+    "api",
+    "qdrant"
+  ],
+  "ollama_execution_mode": "native host",
+  "configuration_validation": "passed",
+  "date": "2026-12-29",
+  "validation_platform": "Windows Docker Desktop with WSL2",
+  "reason": "Compatible Apple hardware unavailable",
+  "metal_runtime_test": "not performed"
+}
