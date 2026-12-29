@@ -1,0 +1,73 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pytest.ini
+plugins: platformdirs-4.16.0, cov-6.1.1, anyio-4.16.0
+collecting ... collected 55 items
+
+tests/test_ollama_service.py::test_service_initialization PASSED         [  1%]
+tests/test_ollama_service.py::test_health_success PASSED                 [  3%]
+tests/test_ollama_service.py::test_list_models PASSED                    [  5%]
+tests/test_ollama_service.py::test_empty_model_list[payload0] PASSED     [  7%]
+tests/test_ollama_service.py::test_empty_model_list[payload1] PASSED     [  9%]
+tests/test_ollama_service.py::test_generation_success PASSED             [ 10%]
+tests/test_ollama_service.py::test_embedding_success PASSED              [ 12%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[0] PASSED [ 14%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[128] PASSED [ 16%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[383] PASSED [ 18%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[385] PASSED [ 20%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[768] PASSED [ 21%]
+tests/test_ollama_service.py::test_http_error_propagation[404-health-args0] PASSED [ 23%]
+tests/test_ollama_service.py::test_http_error_propagation[404-list_models-args1] PASSED [ 25%]
+tests/test_ollama_service.py::test_http_error_propagation[404-generate-args2] PASSED [ 27%]
+tests/test_ollama_service.py::test_http_error_propagation[404-embed-args3] PASSED [ 29%]
+tests/test_ollama_service.py::test_http_error_propagation[429-health-args0] PASSED [ 30%]
+tests/test_ollama_service.py::test_http_error_propagation[429-list_models-args1] PASSED [ 32%]
+tests/test_ollama_service.py::test_http_error_propagation[429-generate-args2] PASSED [ 34%]
+tests/test_ollama_service.py::test_http_error_propagation[429-embed-args3] PASSED [ 36%]
+tests/test_ollama_service.py::test_http_error_propagation[500-health-args0] PASSED [ 38%]
+tests/test_ollama_service.py::test_http_error_propagation[500-list_models-args1] PASSED [ 40%]
+tests/test_ollama_service.py::test_http_error_propagation[500-generate-args2] PASSED [ 41%]
+tests/test_ollama_service.py::test_http_error_propagation[500-embed-args3] PASSED [ 43%]
+tests/test_ollama_service.py::test_http_error_propagation[503-health-args0] PASSED [ 45%]
+tests/test_ollama_service.py::test_http_error_propagation[503-list_models-args1] PASSED [ 47%]
+tests/test_ollama_service.py::test_http_error_propagation[503-generate-args2] PASSED [ 49%]
+tests/test_ollama_service.py::test_http_error_propagation[503-embed-args3] PASSED [ 50%]
+tests/test_ollama_service.py::test_connection_failure PASSED             [ 52%]
+tests/test_ollama_service.py::test_generation_timeout PASSED             [ 54%]
+tests/test_ollama_service.py::test_malformed_generation_response PASSED  [ 56%]
+tests/test_ollama_service.py::test_missing_embedding_field PASSED        [ 58%]
+tests/test_ollama_service.py::test_empty_embedding_response PASSED       [ 60%]
+tests/test_ollama_service.py::test_connection_cleanup PASSED             [ 61%]
+tests/test_qdrant_service.py::test_service_initialization PASSED         [ 63%]
+tests/test_qdrant_service.py::test_api_key_configuration PASSED          [ 65%]
+tests/test_qdrant_service.py::test_health_success PASSED                 [ 67%]
+tests/test_qdrant_service.py::test_health_failure PASSED                 [ 69%]
+tests/test_qdrant_service.py::test_existing_collection PASSED            [ 70%]
+tests/test_qdrant_service.py::test_create_missing_collection PASSED      [ 72%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors0] PASSED [ 74%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors1] PASSED [ 76%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors2] PASSED [ 78%]
+tests/test_qdrant_service.py::test_collection_creation_failure PASSED    [ 80%]
+tests/test_qdrant_service.py::test_document_upsert PASSED                [ 81%]
+tests/test_qdrant_service.py::test_deterministic_document_id PASSED      [ 83%]
+tests/test_qdrant_service.py::test_distinct_document_ids PASSED          [ 85%]
+tests/test_qdrant_service.py::test_upsert_failure PASSED                 [ 87%]
+tests/test_qdrant_service.py::test_semantic_search PASSED                [ 89%]
+tests/test_qdrant_service.py::test_default_search_limit PASSED           [ 90%]
+tests/test_qdrant_service.py::test_empty_search_results PASSED           [ 92%]
+tests/test_qdrant_service.py::test_search_result_without_payload PASSED  [ 94%]
+tests/test_qdrant_service.py::test_search_failure PASSED                 [ 96%]
+tests/test_qdrant_service.py::test_incompatible_collection_prevents_upsert PASSED [ 98%]
+tests/test_qdrant_service.py::test_connection_cleanup PASSED             [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.10-final-0 _______________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+app/services.py      56      0   100%
+-----------------------------------------------
+TOTAL                56      0   100%
+============================== 55 passed in 4.19s ==============================

@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pytest.ini
+plugins: platformdirs-4.16.0, cov-6.1.1, anyio-4.16.0
+collecting ... collected 34 items
+
+tests/test_ollama_service.py::test_service_initialization PASSED         [  2%]
+tests/test_ollama_service.py::test_health_success PASSED                 [  5%]
+tests/test_ollama_service.py::test_list_models PASSED                    [  8%]
+tests/test_ollama_service.py::test_empty_model_list[payload0] PASSED     [ 11%]
+tests/test_ollama_service.py::test_empty_model_list[payload1] PASSED     [ 14%]
+tests/test_ollama_service.py::test_generation_success PASSED             [ 17%]
+tests/test_ollama_service.py::test_embedding_success PASSED              [ 20%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[0] PASSED [ 23%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[128] PASSED [ 26%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[383] PASSED [ 29%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[385] PASSED [ 32%]
+tests/test_ollama_service.py::test_invalid_embedding_dimensions[768] PASSED [ 35%]
+tests/test_ollama_service.py::test_http_error_propagation[404-health-args0] PASSED [ 38%]
+tests/test_ollama_service.py::test_http_error_propagation[404-list_models-args1] PASSED [ 41%]
+tests/test_ollama_service.py::test_http_error_propagation[404-generate-args2] PASSED [ 44%]
+tests/test_ollama_service.py::test_http_error_propagation[404-embed-args3] PASSED [ 47%]
+tests/test_ollama_service.py::test_http_error_propagation[429-health-args0] PASSED [ 50%]
+tests/test_ollama_service.py::test_http_error_propagation[429-list_models-args1] PASSED [ 52%]
+tests/test_ollama_service.py::test_http_error_propagation[429-generate-args2] PASSED [ 55%]
+tests/test_ollama_service.py::test_http_error_propagation[429-embed-args3] PASSED [ 58%]
+tests/test_ollama_service.py::test_http_error_propagation[500-health-args0] PASSED [ 61%]
+tests/test_ollama_service.py::test_http_error_propagation[500-list_models-args1] PASSED [ 64%]
+tests/test_ollama_service.py::test_http_error_propagation[500-generate-args2] PASSED [ 67%]
+tests/test_ollama_service.py::test_http_error_propagation[500-embed-args3] PASSED [ 70%]
+tests/test_ollama_service.py::test_http_error_propagation[503-health-args0] PASSED [ 73%]
+tests/test_ollama_service.py::test_http_error_propagation[503-list_models-args1] PASSED [ 76%]
+tests/test_ollama_service.py::test_http_error_propagation[503-generate-args2] PASSED [ 79%]
+tests/test_ollama_service.py::test_http_error_propagation[503-embed-args3] PASSED [ 82%]
+tests/test_ollama_service.py::test_connection_failure PASSED             [ 85%]
+tests/test_ollama_service.py::test_generation_timeout PASSED             [ 88%]
+tests/test_ollama_service.py::test_malformed_generation_response PASSED  [ 91%]
+tests/test_ollama_service.py::test_missing_embedding_field PASSED        [ 94%]
+tests/test_ollama_service.py::test_empty_embedding_response PASSED       [ 97%]
+tests/test_ollama_service.py::test_connection_cleanup PASSED             [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.10-final-0 _______________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+app/services.py      56     19    66%   84-85, 93-94, 98-117, 126-145, 153-162, 173
+-----------------------------------------------
+TOTAL                56     19    66%
+============================== 34 passed in 3.92s ==============================

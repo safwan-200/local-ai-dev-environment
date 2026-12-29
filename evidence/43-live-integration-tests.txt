@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.16.0, cov-6.1.1, anyio-4.16.0
+collecting ... collected 152 items / 137 deselected / 15 selected
+
+tests/test_integration.py::test_live_root PASSED                         [  6%]
+tests/test_integration.py::test_live_liveness PASSED                     [ 13%]
+tests/test_integration.py::test_live_integrated_health PASSED            [ 20%]
+tests/test_integration.py::test_live_model_availability PASSED           [ 26%]
+tests/test_integration.py::test_live_generation PASSED                   [ 33%]
+tests/test_integration.py::test_live_embedding PASSED                    [ 40%]
+tests/test_integration.py::test_live_embedding_reproducibility PASSED    [ 46%]
+tests/test_integration.py::test_live_document_insertion PASSED           [ 53%]
+tests/test_integration.py::test_live_document_idempotency PASSED         [ 60%]
+tests/test_integration.py::test_live_semantic_search PASSED              [ 66%]
+tests/test_integration.py::test_live_invalid_requests[/generate-payload0] PASSED [ 73%]
+tests/test_integration.py::test_live_invalid_requests[/embed-payload1] PASSED [ 80%]
+tests/test_integration.py::test_live_invalid_requests[/documents-payload2] PASSED [ 86%]
+tests/test_integration.py::test_live_invalid_requests[/search-payload3] PASSED [ 93%]
+tests/test_integration.py::test_live_openapi_schema PASSED               [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 15 passed, 137 deselected, 1 warning in 7.10s =================

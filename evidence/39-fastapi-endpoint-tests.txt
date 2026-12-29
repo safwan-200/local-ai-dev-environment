@@ -1,0 +1,85 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pytest.ini
+plugins: platformdirs-4.16.0, cov-6.1.1, anyio-4.16.0
+collecting ... collected 61 items
+
+tests/test_api.py::test_root_endpoint PASSED                             [  1%]
+tests/test_api.py::test_liveness_endpoint PASSED                         [  3%]
+tests/test_api.py::test_integrated_health_success PASSED                 [  4%]
+tests/test_api.py::test_health_ollama_unavailable PASSED                 [  6%]
+tests/test_api.py::test_health_qdrant_unavailable PASSED                 [  8%]
+tests/test_api.py::test_health_qdrant_reports_false PASSED               [  9%]
+tests/test_api.py::test_health_missing_model[generation_model] PASSED    [ 11%]
+tests/test_api.py::test_health_missing_model[embedding_model] PASSED     [ 13%]
+tests/test_api.py::test_models_endpoint PASSED                           [ 14%]
+tests/test_api.py::test_models_service_failure PASSED                    [ 16%]
+tests/test_api.py::test_generation_endpoint PASSED                       [ 18%]
+tests/test_api.py::test_generation_optional_metrics PASSED               [ 19%]
+tests/test_api.py::test_generation_timeout PASSED                        [ 21%]
+tests/test_api.py::test_generation_malformed_response PASSED             [ 22%]
+tests/test_api.py::test_embedding_endpoint PASSED                        [ 24%]
+tests/test_api.py::test_embedding_service_failure PASSED                 [ 26%]
+tests/test_api.py::test_document_upsert_endpoint PASSED                  [ 27%]
+tests/test_api.py::test_document_storage_failure PASSED                  [ 29%]
+tests/test_api.py::test_document_embedding_failure PASSED                [ 31%]
+tests/test_api.py::test_search_endpoint PASSED                           [ 32%]
+tests/test_api.py::test_search_default_limit PASSED                      [ 34%]
+tests/test_api.py::test_empty_search_results PASSED                      [ 36%]
+tests/test_api.py::test_search_service_failure PASSED                    [ 37%]
+tests/test_api.py::test_search_embedding_failure PASSED                  [ 39%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload0] PASSED [ 40%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload1] PASSED [ 42%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload2] PASSED [ 44%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload3] PASSED [ 45%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload4] PASSED [ 47%]
+tests/test_api.py::test_invalid_request_validation[/generate-payload5] PASSED [ 49%]
+tests/test_api.py::test_invalid_request_validation[/embed-payload6] PASSED [ 50%]
+tests/test_api.py::test_invalid_request_validation[/embed-payload7] PASSED [ 52%]
+tests/test_api.py::test_invalid_request_validation[/embed-payload8] PASSED [ 54%]
+tests/test_api.py::test_invalid_request_validation[/embed-payload9] PASSED [ 55%]
+tests/test_api.py::test_invalid_request_validation[/embed-payload10] PASSED [ 57%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload11] PASSED [ 59%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload12] PASSED [ 60%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload13] PASSED [ 62%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload14] PASSED [ 63%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload15] PASSED [ 65%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload16] PASSED [ 67%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload17] PASSED [ 68%]
+tests/test_api.py::test_invalid_request_validation[/documents-payload18] PASSED [ 70%]
+tests/test_api.py::test_invalid_request_validation[/search-payload19] PASSED [ 72%]
+tests/test_api.py::test_invalid_request_validation[/search-payload20] PASSED [ 73%]
+tests/test_api.py::test_invalid_request_validation[/search-payload21] PASSED [ 75%]
+tests/test_api.py::test_invalid_request_validation[/search-payload22] PASSED [ 77%]
+tests/test_api.py::test_invalid_request_validation[/search-payload23] PASSED [ 78%]
+tests/test_api.py::test_invalid_request_validation[/search-payload24] PASSED [ 80%]
+tests/test_api.py::test_invalid_request_validation[/search-payload25] PASSED [ 81%]
+tests/test_api.py::test_invalid_request_validation[/search-payload26] PASSED [ 83%]
+tests/test_api.py::test_invalid_request_validation[/search-payload27] PASSED [ 85%]
+tests/test_api.py::test_valid_search_limit_boundaries[1] PASSED          [ 86%]
+tests/test_api.py::test_valid_search_limit_boundaries[20] PASSED         [ 88%]
+tests/test_api.py::test_request_whitespace_normalization PASSED          [ 90%]
+tests/test_api.py::test_openapi_documentation PASSED                     [ 91%]
+tests/test_api.py::test_unknown_endpoint PASSED                          [ 93%]
+tests/test_api.py::test_invalid_http_method PASSED                       [ 95%]
+tests/test_api.py::test_application_lifecycle PASSED                     [ 96%]
+tests/test_api.py::test_partial_startup_failure_cleanup PASSED           [ 98%]
+tests/test_api.py::test_shutdown_failure_cleanup PASSED                  [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.10-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+app/main.py      96      0   100%
+-------------------------------------------
+TOTAL            96      0   100%
+======================== 61 passed, 1 warning in 3.81s =========================

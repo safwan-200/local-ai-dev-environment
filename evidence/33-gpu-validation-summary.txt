@@ -28,3 +28,9 @@ Execution limitations:
 The GPU configuration is optional.
 The default Compose stack remains CPU-compatible.
 Runtime GPU validation requires a compatible NVIDIA host.
+
+Additional validation (2026-12-29):
+CUDA image registry manifest inspection: PASSED.
+Image: nvidia/cuda:12.4.1-base-ubuntu22.04
+Available platforms: linux/amd64 and linux/arm64.
+Physical NVIDIA GPU execution remains unverified.

@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+configfile: pytest.ini
+plugins: platformdirs-4.16.0, cov-6.1.1, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_qdrant_service.py::test_service_initialization PASSED         [  4%]
+tests/test_qdrant_service.py::test_api_key_configuration PASSED          [  9%]
+tests/test_qdrant_service.py::test_health_success PASSED                 [ 14%]
+tests/test_qdrant_service.py::test_health_failure PASSED                 [ 19%]
+tests/test_qdrant_service.py::test_existing_collection PASSED            [ 23%]
+tests/test_qdrant_service.py::test_create_missing_collection PASSED      [ 28%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors0] PASSED [ 33%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors1] PASSED [ 38%]
+tests/test_qdrant_service.py::test_incompatible_collection[vectors2] PASSED [ 42%]
+tests/test_qdrant_service.py::test_collection_creation_failure PASSED    [ 47%]
+tests/test_qdrant_service.py::test_document_upsert PASSED                [ 52%]
+tests/test_qdrant_service.py::test_deterministic_document_id PASSED      [ 57%]
+tests/test_qdrant_service.py::test_distinct_document_ids PASSED          [ 61%]
+tests/test_qdrant_service.py::test_upsert_failure PASSED                 [ 66%]
+tests/test_qdrant_service.py::test_semantic_search PASSED                [ 71%]
+tests/test_qdrant_service.py::test_default_search_limit PASSED           [ 76%]
+tests/test_qdrant_service.py::test_empty_search_results PASSED           [ 80%]
+tests/test_qdrant_service.py::test_search_result_without_payload PASSED  [ 85%]
+tests/test_qdrant_service.py::test_search_failure PASSED                 [ 90%]
+tests/test_qdrant_service.py::test_incompatible_collection_prevents_upsert PASSED [ 95%]
+tests/test_qdrant_service.py::test_connection_cleanup PASSED             [100%]
+
+============================== 21 passed in 1.37s ==============================

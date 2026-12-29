@@ -1,0 +1,8 @@
+Ruff linting
+All checks passed!
+Exit code: 0
+Ruff formatting
+11 files already formatted
+Exit code: 0
+Python compilation
+Exit code: 0
