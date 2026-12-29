@@ -1,0 +1,7 @@
+fastapi==0.170.1
+starlette==1.11.2
+uvicorn==0.34.2
+httpx==0.28.1
+qdrant-client==1.14.2
+pydantic==2.11.4
+pydantic-settings==2.9.1

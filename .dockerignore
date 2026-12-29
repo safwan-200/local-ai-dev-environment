@@ -1,0 +1,61 @@
+# Git repository
+.git
+.github
+.gitignore
+.gitattributes
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+**/credentials.json
+**/secrets/
+
+# Python cache and virtual environments
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Testing and build artifacts
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local AI models and persistent storage
+models/
+ollama_data/
+qdrant_storage/
+**/*.gguf
+
+# Documentation and evidence
+docs/
+evidence/
+PLAN.md
+README.md
+
+# IDE configuration
+.vscode/
+.devcontainer/
+
+# Jupyter cache
+**/.ipynb_checkpoints/
+
+# Operating system files
+**/.DS_Store
+**/Thumbs.db
+**/Desktop.ini
+
+# Temporary files and logs
+**/*.log
+**/*.tmp
