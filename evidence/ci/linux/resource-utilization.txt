@@ -1,0 +1,4 @@
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+3d8f2d447f02   local-ai-dev-environment-api-1      1.86%     115.8MiB / 7.747GiB   1.46%     123kB / 86.7kB    0B / 12.3kB   6
+54aff69622d9   local-ai-dev-environment-qdrant-1   0.02%     17.16MiB / 7.747GiB   0.22%     81kB / 35.6kB     0B / 434kB    24
+9e18c31727cd   local-ai-dev-environment-ollama-1   0.00%     199.4MiB / 7.747GiB   2.51%     26.9kB / 98.6kB   0B / 0B       15

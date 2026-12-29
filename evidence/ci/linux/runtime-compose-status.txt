@@ -1,0 +1,4 @@
+NAME                                IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+local-ai-dev-environment-api-1      local-ai-api:0.1.0      "uvicorn app.main:ap…"   api       28 seconds ago   Up 5 seconds (healthy)    127.0.0.1:8000->8000/tcp
+local-ai-dev-environment-ollama-1   ollama/ollama:0.9.6     "/bin/ollama serve"      ollama    28 seconds ago   Up 28 seconds (healthy)   127.0.0.1:11435->11434/tcp
+local-ai-dev-environment-qdrant-1   qdrant/qdrant:v1.14.1   "./entrypoint.sh"        qdrant    28 seconds ago   Up 28 seconds (healthy)   127.0.0.1:6333-6334->6333-6334/tcp

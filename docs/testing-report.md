@@ -169,7 +169,14 @@ for Linux AMD64 and ARM64.
 Physical NVIDIA CUDA execution and Apple Metal acceleration
 were not tested because compatible hardware was unavailable.
 
-Independent Linux runtime validation remains pending.
+Independent Linux runtime validation was successfully completed
+on an Ubuntu 24.04 GitHub Actions runner.
+
+All 152 automated tests passed with 100% statement and measured
+branch coverage. All three CI jobs completed successfully.
+
+See cross-platform-validation.md for the complete results,
+environment specifications, and CI permission remediation.
 
 ## 11. Evidence
 

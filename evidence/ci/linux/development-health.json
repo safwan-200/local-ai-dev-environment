@@ -1,0 +1,1 @@
+{"status":"healthy","services":{"ollama":true,"qdrant":true,"generation_model":true,"embedding_model":true}}
