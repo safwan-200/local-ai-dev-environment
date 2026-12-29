@@ -1,0 +1,32 @@
+=== DEV CONTAINER VALIDATION ===
+Tue Dec 29 07:11:51 UTC 2026
+
+=== WORKSPACE AND USER ===
+/workspace
+appuser
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+
+=== OPERATING SYSTEM ===
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+=== DEVELOPMENT TOOLS ===
+Python 3.12.10
+pip 26.2 from /usr/local/lib/python3.12/site-packages/pip (python 3.12)
+ruff 0.11.8
+pytest 9.0.3
+pip-audit 2.9.0
+
+=== DEPENDENCY VALIDATION ===
+No broken requirements found.
+
+=== CODE QUALITY ===
+All checks passed!
+5 files already formatted
