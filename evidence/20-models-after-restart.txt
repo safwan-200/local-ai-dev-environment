@@ -1,0 +1,3 @@
+NAME                 ID              SIZE      MODIFIED       
+all-minilm:latest    1b226e2802db    45 MB     42 seconds ago    
+qwen2.5:1.5b         65ec06548149    986 MB    42 seconds ago    

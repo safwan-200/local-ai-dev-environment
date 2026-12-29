@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-12-29T01:41:59.1167462-05:00",
+  "expected_documents": 3,
+  "actual_documents": 3,
+  "idempotency_passed": true
+}

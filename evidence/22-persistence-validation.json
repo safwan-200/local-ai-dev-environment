@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-29T01:40:14.5856839-05:00",
+  "points_before_restart": 3,
+  "points_after_restart": 3,
+  "point_count_preserved": true,
+  "search_results_after_restart": 3,
+  "top_document_before": "22222222-2222-4222-8222-222222222222",
+  "top_document_after": "22222222-2222-4222-8222-222222222222",
+  "search_ranking_preserved": true
+}

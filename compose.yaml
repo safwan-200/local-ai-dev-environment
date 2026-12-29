@@ -1,0 +1,106 @@
+
+name: local-ai-dev-environment
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: local-ai-api:0.1.0
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    networks:
+      - local-ai-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+      - "127.0.0.1:${QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - local-ai-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "bash -c ': > /dev/tcp/127.0.0.1/6333'"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  ollama:
+    image: ollama/ollama:0.9.6
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_NUM_PARALLEL: "${OLLAMA_NUM_PARALLEL:-1}"
+      OLLAMA_MAX_LOADED_MODELS: "${OLLAMA_MAX_LOADED_MODELS:-1}"
+      OLLAMA_KEEP_ALIVE: "${OLLAMA_KEEP_ALIVE:-5m}"
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11435}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - local-ai-network
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  ollama-init:
+    image: ollama/ollama:0.9.6
+    restart: "no"
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+      GENERATION_MODEL: "${GENERATION_MODEL:-qwen2.5:1.5b}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-all-minilm:latest}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Downloading generation model..."
+        ollama pull "$$GENERATION_MODEL"
+        echo "Downloading embedding model..."
+        ollama pull "$$EMBEDDING_MODEL"
+        echo "Model provisioning completed."
+        ollama list
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - local-ai-network
+
+volumes:
+  qdrant_data:
+  ollama_data:
+
+networks:
+  local-ai-network:
+    driver: bridge

@@ -1,0 +1,3 @@
+DRIVER    VOLUME NAME
+local     local-ai-dev-environment_ollama_data
+local     local-ai-dev-environment_qdrant_data

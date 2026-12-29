@@ -1,0 +1,7 @@
+{
+  "model": "qwen2.5:1.5b",
+  "response": "Docker is a containerization platform that packages applications with their dependencies into lightweight, self-sufficient containers that can run on any Linux-based system. Kubernetes is an orchestration tool for automating deployment, scaling, and management of containerized applications across multiple hosts.",
+  "eval_count": 53,
+  "eval_duration_ns": 1637914424,
+  "total_duration_ns": 4047985081
+}
