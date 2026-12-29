@@ -5,14 +5,10 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
-
     image: local-ai-api:dev
-
     volumes:
       - .:/workspace
-
     working_dir: /workspace
-
     command:
       - uvicorn
       - app.main:app
@@ -21,8 +17,9 @@ services:
       - --port
       - "8000"
       - --reload
-
     environment:
       WATCHFILES_FORCE_POLLING: "true"
       PYTHONPATH: /workspace
       RUFF_CACHE_DIR: /tmp/ruff-cache
+      COVERAGE_FILE: /tmp/.coverage
+      PYTEST_ADDOPTS: "-o cache_dir=/tmp/pytest-cache"
