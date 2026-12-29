@@ -1,0 +1,5 @@
+
+Name          : Intel(R) Iris(R) Xe Graphics
+DriverVersion : 32.0.101.5542
+AdapterRAM    : 2147479552
+

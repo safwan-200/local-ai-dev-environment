@@ -1,0 +1,30 @@
+NVIDIA GPU Passthrough Validation
+Date: 2026-12-29
+
+Host environment:
+- Windows with Docker Desktop and WSL2
+- Intel Iris Xe integrated graphics
+- No NVIDIA GPU detected
+- NVIDIA SMI unavailable on Windows and WSL2
+- WSL2 /dev/dxg interface detected
+- NVIDIA container runtime registered
+- Default Docker runtime: runc
+
+Configuration validation:
+- GPU Compose override: PASS
+- Docker Compose configuration exit code: 0
+- NVIDIA device reservation: all GPUs
+- GPU verification script syntax: PASS
+- CPU-based development stack connectivity: PASS
+- FastAPI, Qdrant and Ollama: healthy
+- Generation and embedding models: available
+
+Execution limitations:
+- Physical NVIDIA GPU passthrough: NOT TESTED
+- CUDA-accelerated inference: NOT TESTED
+- CUDA verification image availability: NOT VERIFIED
+- Reason: compatible NVIDIA hardware unavailable
+
+The GPU configuration is optional.
+The default Compose stack remains CPU-compatible.
+Runtime GPU validation requires a compatible NVIDIA host.

@@ -1,0 +1,7 @@
+{
+  "capabilities": [
+    "gpu"
+  ],
+  "driver": "nvidia",
+  "count": -1
+}
